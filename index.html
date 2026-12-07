@@ -1,4 +1,4 @@
-<!doctype html>
+<index html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -6,7 +6,7 @@
   <title>호남제일고등학교 · 2022 개정 교육과정 학업설계</title>
   <style>
     :root {
-       --forest: #123126;
+      --forest: #123126;
       --forest-mid: #1d4d3c;
       --emerald: #1f7a5c;
       --emerald-dark: #155c44;
@@ -40,18 +40,18 @@
     }
     button { cursor: pointer; }
     button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 3px solid #3067c7;
+      outline: 3px solid #2b8a6b;
       outline-offset: 2px;
     }
     [hidden] { display: none !important; }
 
-    /* 상단 헤더 (Masthead) */
+    /* 상단 헤더 (Masthead) - 에메랄드 포레스트 테마 */
     .merge-mast {
-      background: radial-gradient(ellipse at 88% 40%, #6185d442, transparent 47%),
-                  linear-gradient(115deg, #14213a, #203457 64%, #324d78);
+      background: radial-gradient(ellipse at 85% 30%, #3ca37e38, transparent 48%),
+                  linear-gradient(120deg, #102a20, #1b4938 62%, #296b53);
       color: #fff;
-      padding: 26px 0 32px;
-      border-bottom: 3px solid #8da8f2;
+      padding: 28px 0 34px;
+      border-bottom: 3px solid #6ec9a7;
     }
     .merge-wrap {
       max-width: 1100px;
@@ -64,11 +64,11 @@
       align-items: center;
       gap: 12px;
       font-size: 13px;
-      color: #d2def2;
+      color: #cbe5da;
     }
     .merge-top .badge-pill {
-      background: #ffffff12;
-      border: 1px solid #b1c4e845;
+      background: #ffffff14;
+      border: 1px solid #96d6bc52;
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 600;
@@ -90,14 +90,14 @@
     .merge-heading p {
       margin: 0;
       max-width: 640px;
-      color: #d0dbef;
+      color: #d4ebe1;
       font-size: 15px;
       word-break: keep-all;
     }
     .school-emblem {
       flex: 0 0 auto;
-      background: #ffffff14;
-      border: 1px solid #9bb6eb55;
+      background: #ffffff16;
+      border: 1px solid #8fd4b860;
       border-radius: 16px;
       padding: 14px 18px;
       text-align: center;
@@ -112,7 +112,7 @@
     .school-emblem span {
       display: block;
       font-size: 12px;
-      color: #bfd2f5;
+      color: #bfe3d4;
       margin-top: 2px;
     }
 
@@ -122,8 +122,8 @@
       top: 0;
       z-index: 30;
       background: #fffffffa;
-      border-bottom: 1px solid #c4d0e2;
-      box-shadow: 0 6px 20px #252a3b0a;
+      border-bottom: 1px solid #c2d6cd;
+      box-shadow: 0 6px 20px #16382b0a;
       backdrop-filter: blur(12px);
     }
     .merge-tabs {
@@ -138,24 +138,24 @@
       align-items: center;
       text-align: left;
       gap: 14px;
-      border: 1.5px solid #a5bee8;
+      border: 1.5px solid #a3c7b8;
       border-radius: 13px;
-      background: #f3f7ff;
-      color: #24416e;
+      background: #f1f8f5;
+      color: #1c4a39;
       padding: 12px 18px;
       font-size: 16px;
       font-weight: 800;
       position: relative;
     }
     .merge-tab:hover {
-      border-color: #497bda;
-      background: #e9f1ff;
+      border-color: #2b8a6b;
+      background: #e4f3ec;
     }
     .merge-tab[aria-selected="true"] {
-      background: #2455cd;
-      border-color: #1746b5;
+      background: var(--emerald);
+      border-color: var(--emerald-dark);
       color: #fff;
-      box-shadow: 0 6px 18px #2455cd33;
+      box-shadow: 0 6px 18px #1f7a5c33;
     }
     .merge-tab[aria-selected="true"]::after {
       content: '';
@@ -165,7 +165,7 @@
       bottom: -5px;
       height: 4px;
       border-radius: 4px;
-      background: #7eb7ff;
+      background: #7ae0bc;
     }
     .merge-tab-icon {
       display: flex;
@@ -174,8 +174,8 @@
       width: 38px;
       height: 38px;
       flex: 0 0 38px;
-      background: #dde8fc;
-      color: #2455cd;
+      background: #d7ede3;
+      color: var(--emerald);
       border-radius: 10px;
       font-size: 18px;
     }
@@ -191,42 +191,42 @@
     .merge-tab-label small {
       font-size: 12px;
       font-weight: 500;
-      color: #526782;
+      color: var(--muted);
     }
     .merge-tab[aria-selected="true"] small {
-      color: #e4edff;
+      color: #e3f5ed;
     }
 
     /* 공통 버튼 스타일 */
     .btn-primary {
-      background: var(--blue);
+      background: var(--emerald);
       color: #fff;
-      border: 1px solid var(--blue-dark);
+      border: 1px solid var(--emerald-dark);
       border-radius: 10px;
       padding: 10px 16px;
       font-weight: 800;
-      box-shadow: 0 4px 10px #3458d422;
+      box-shadow: 0 4px 10px #1f7a5c22;
     }
-    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    .btn-crimson {
-      background: var(--crimson);
+    .btn-primary:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+    .btn-accent {
+      background: var(--amber);
       color: #fff;
-      border: 1px solid var(--crimson-dark);
+      border: 1px solid var(--amber-dark);
       border-radius: 9px;
       padding: 8px 14px;
       font-weight: 800;
     }
-    .btn-crimson:hover:not(:disabled) { background: var(--crimson-dark); }
-    .btn-crimson:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-accent:hover:not(:disabled) { background: var(--amber-dark); }
+    .btn-accent:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-secondary {
       background: #fff;
-      color: var(--navy-mid);
-      border: 1px solid #b5c1d6;
+      color: var(--forest-mid);
+      border: 1px solid #b2cbc0;
       border-radius: 9px;
       padding: 8px 13px;
       font-weight: 700;
     }
-    .btn-secondary:hover { background: #e8effa; border-color: #7086ad; }
+    .btn-secondary:hover { background: #e6f2ec; border-color: #6a9c87; }
 
     /* 전공 탐색 영역 (#explorer) */
     #explorer .top {
@@ -239,7 +239,7 @@
     }
     #explorer .hero h2 {
       font-size: clamp(22px, 3.5vw, 28px);
-      color: var(--navy-mid);
+      color: var(--forest-mid);
       margin: 0 0 18px;
       letter-spacing: -0.7px;
     }
@@ -248,9 +248,9 @@
       display: flex;
       background: #fff;
       padding: 7px;
-      border: 1px solid #aebfdb;
+      border: 1px solid #a6c4b7;
       border-radius: 15px;
-      box-shadow: 0 8px 24px #263f700d;
+      box-shadow: 0 8px 24px #1b4d3c0d;
     }
     .searchbox input {
       border: 0;
@@ -263,13 +263,13 @@
     }
     .searchbox .go {
       border: 0;
-      background: var(--blue);
+      background: var(--emerald);
       color: #fff;
       border-radius: 10px;
       padding: 0 24px;
       font-weight: 800;
     }
-    .searchbox .go:hover { background: var(--blue-dark); }
+    .searchbox .go:hover { background: var(--emerald-dark); }
 
     .container {
       max-width: 1100px;
@@ -278,16 +278,16 @@
     }
     .card {
       background: #fff;
-      border: 1px solid #c7d4e6;
+      border: 1px solid #c2d6cd;
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 5px 18px #233b6406;
+      box-shadow: 0 5px 18px #16382b06;
       margin-bottom: 18px;
     }
     .quick-title {
       display: block;
       margin-bottom: 10px;
-      color: #284575;
+      color: var(--forest-mid);
       font-size: 15px;
       font-weight: 800;
     }
@@ -302,28 +302,28 @@
       gap: 8px;
     }
     .chip {
-      background: #eef3ff;
-      border: 1px solid #bdcdec;
-      color: #2c4f96;
+      background: #eaf5f0;
+      border: 1px solid #b5d6c7;
+      color: #195943;
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 13px;
       font-weight: 700;
     }
     .chip:nth-child(3n+2) {
-      background: #f1efff;
-      color: #5b4a94;
-      border-color: #cdc5ed;
+      background: #eef6ec;
+      color: #2d5e2e;
+      border-color: #c0d9be;
     }
     .chip:nth-child(3n) {
-      background: #eaf4fa;
-      color: #35687c;
-      border-color: #bcd7e3;
+      background: #e8f4f5;
+      color: #1e5c63;
+      border-color: #b7d7da;
     }
     .chip:hover, .chip.active {
-      background: var(--navy-mid);
+      background: var(--forest-mid);
       color: #fff;
-      border-color: var(--navy-mid);
+      border-color: var(--forest-mid);
     }
 
     /* 전공 상세 결과 패널 */
@@ -337,14 +337,14 @@
       margin-bottom: 16px;
     }
     .eyebrow {
-      color: var(--blue);
+      color: var(--emerald);
       font-size: 13px;
       font-weight: 800;
     }
     .result-head h2 {
       font-size: clamp(24px, 3.5vw, 32px);
       margin: 2px 0 6px;
-      color: var(--navy);
+      color: var(--forest);
       letter-spacing: -0.8px;
     }
     .desc {
@@ -354,8 +354,8 @@
     }
     .hero-choice {
       margin: 16px 0;
-      background: linear-gradient(110deg, #e2eaf9, #ecf1fa);
-      border: 1px solid #b2c5e6;
+      background: linear-gradient(110deg, #e1f2eb, #edf7f3);
+      border: 1px solid #abd4c2;
       border-radius: 13px;
       padding: 18px;
       display: flex;
@@ -367,12 +367,12 @@
     .hero-choice .label {
       font-size: 12.5px;
       font-weight: 800;
-      color: #3f5d94;
+      color: #23634d;
     }
     .hero-choice .choice {
       font-size: 20px;
       font-weight: 900;
-      color: var(--navy);
+      color: var(--forest);
       margin-top: 2px;
     }
     .rating-groups {
@@ -385,17 +385,17 @@
       padding: 14px;
     }
     .rating-group.a {
-      background: #e5edfa;
-      border: 1px solid #aac1e9;
+      background: #e4f3ec;
+      border: 1px solid #a7d1bf;
     }
     .rating-group.b {
-      background: #edf7f1;
-      border: 1px solid #b5d9c3;
+      background: #f1f7ee;
+      border: 1px solid #c1d9b8;
     }
     .rating-group h4 {
       margin: 0 0 8px;
       font-size: 14.5px;
-      color: var(--navy);
+      color: var(--forest);
     }
     .subject-tags {
       display: flex;
@@ -407,7 +407,7 @@
       align-items: center;
       gap: 6px;
       background: #fff;
-      border: 1px solid #cfd8e6;
+      border: 1px solid #c6dad1;
       border-radius: 7px;
       padding: 5px 10px;
       font-size: 13px;
@@ -418,8 +418,8 @@
       font-size: 11px;
       padding: 1px 6px;
       border-radius: 4px;
-      background: #e3f3ef;
-      color: #194941;
+      background: #dff3ea;
+      color: #155c44;
     }
     .subject-tag .badge-miss {
       font-size: 11px;
@@ -438,14 +438,14 @@
     }
     .excel-filters select, .excel-filters input {
       width: 100%;
-      border: 1px solid #bacbe3;
+      border: 1px solid #b4cfc3;
       border-radius: 10px;
       padding: 10px 12px;
       background: #fff;
       color: var(--ink);
     }
     .excel-table-wrap {
-      border: 1px solid #c5d2e5;
+      border: 1px solid #c0d5cc;
       border-radius: 12px;
       max-height: 440px;
       overflow: auto;
@@ -458,7 +458,7 @@
     .excel-table th {
       position: sticky;
       top: 0;
-      background: var(--navy-mid);
+      background: var(--forest-mid);
       color: #fff;
       padding: 11px 10px;
       text-align: left;
@@ -466,22 +466,22 @@
     }
     .excel-table td {
       padding: 10px;
-      border-bottom: 1px solid #dce4ef;
+      border-bottom: 1px solid #d9e7e1;
       vertical-align: top;
     }
-    .excel-table tbody tr:nth-child(even) { background: #f4f7fc; }
-    .excel-table tbody tr:hover { background: #e8effb; }
+    .excel-table tbody tr:nth-child(even) { background: #f3f9f6; }
+    .excel-table tbody tr:hover { background: #e5f3ec; }
 
     /* 학업설계 플래너 영역 (#planner) */
     .merge-recs {
-      border: 1px solid #b0c1dd;
-      border-top: 4px solid #3e6dbe;
+      border: 1px solid #add0c1;
+      border-top: 4px solid var(--emerald);
       border-radius: 16px;
       background: #fff;
       padding: 20px;
       margin-top: 20px;
       margin-bottom: 18px;
-      box-shadow: 0 8px 25px #233b6407;
+      box-shadow: 0 8px 25px #16382b07;
     }
     .merge-recommend-head {
       display: flex;
@@ -493,7 +493,7 @@
     .merge-recommend-head h2 {
       margin: 0;
       font-size: 20px;
-      color: var(--navy-mid);
+      color: var(--forest-mid);
     }
     .stats {
       display: grid;
@@ -502,8 +502,8 @@
       margin-top: 14px;
     }
     .stat {
-      background: #f3f6fc;
-      border: 1px solid #d0dced;
+      background: #f2f8f5;
+      border: 1px solid #c9ddd4;
       border-radius: 12px;
       padding: 14px;
     }
@@ -515,19 +515,19 @@
     .stat b {
       display: block;
       font-size: 23px;
-      color: var(--navy);
+      color: var(--forest);
       margin-top: 2px;
     }
     .meter {
       height: 8px;
-      background: #d4dded;
+      background: #d2e3dc;
       border-radius: 999px;
       overflow: hidden;
       margin: 8px 0 4px;
     }
     .meter > div {
       height: 100%;
-      background: #3458d4;
+      background: var(--emerald);
       width: 0%;
       transition: width 0.25s ease;
     }
@@ -546,14 +546,14 @@
       margin-top: 14px;
     }
     .fixedTermGroup {
-      border: 1px solid #c6d1e0;
+      border: 1px solid #c2d6cd;
       border-radius: 14px;
       background: #fff;
       overflow: hidden;
-      --term-ink: #344762;
+      --term-ink: #244b3c;
     }
-    .fixedTermGroup[data-grade="2"] { --term-ink: #245b84; }
-    .fixedTermGroup[data-grade="3"] { --term-ink: #544575; }
+    .fixedTermGroup[data-grade="2"] { --term-ink: #1f6350; }
+    .fixedTermGroup[data-grade="3"] { --term-ink: #345c44; }
     .fixedTermHead {
       display: flex;
       align-items: center;
@@ -590,7 +590,7 @@
     .subhead-label {
       font-size: 13px;
       font-weight: 800;
-      color: var(--navy-mid);
+      color: var(--forest-mid);
       margin: 0 0 8px;
     }
     .fixedList {
@@ -599,10 +599,10 @@
       gap: 8px;
     }
     .fixedItem {
-      border: 1px solid #d3ddec;
+      border: 1px solid #cee0d8;
       border-radius: 10px;
       padding: 8px 10px;
-      background: #f8fafd;
+      background: #f6fbf8;
       font-size: 13px;
       display: flex;
       justify-content: space-between;
@@ -614,11 +614,11 @@
       display: grid;
       gap: 12px;
       padding: 12px 14px;
-      border-top: 1px solid #d5dfef;
-      background: #f7f9fc;
+      border-top: 1px solid #d1e3db;
+      background: #f5faf7;
     }
     .choice-group {
-      border: 1px solid #cbd9e8;
+      border: 1px solid #c5dbd1;
       border-radius: 11px;
       background: #fff;
       overflow: hidden;
@@ -630,14 +630,14 @@
       flex-wrap: wrap;
       gap: 8px;
       padding: 9px 12px;
-      border-left: 4px solid #376997;
-      border-bottom: 1px solid #cbd9e8;
-      background: #eaf1f8;
+      border-left: 4px solid var(--emerald);
+      border-bottom: 1px solid #c5dbd1;
+      background: #e8f4ee;
     }
     .groupHead h5 {
       margin: 0;
       font-size: 14.5px;
-      color: #1e2c44;
+      color: var(--forest);
     }
     .group-badge {
       border-radius: 999px;
@@ -645,13 +645,13 @@
       font-size: 12px;
       font-weight: 800;
       background: #fff;
-      color: #475569;
-      border: 1px solid #cbd5e1;
+      color: var(--muted);
+      border: 1px solid #bfd4cb;
     }
     .group-badge.ok {
-      background: #e2e9f6;
-      border-color: #a8bcdf;
-      color: #244a8d;
+      background: #dcf2e8;
+      border-color: #93cbb3;
+      color: #14573f;
     }
     .group-badge.err {
       background: #fef2f2;
@@ -665,7 +665,7 @@
       padding: 10px;
     }
     label.subject {
-      border: 1px solid #d2d9e6;
+      border: 1px solid #cddfd7;
       border-radius: 12px;
       padding: 9px 11px;
       display: flex;
@@ -675,24 +675,24 @@
       background: #fff;
     }
     label.subject:hover {
-      border-color: #778eb7;
-      background: #f2f6fc;
+      border-color: #6ea68f;
+      background: #f0f8f4;
     }
     label.subject.selected {
-      background: var(--teal-bg);
-      border-color: var(--teal);
+      background: var(--sage-bg);
+      border-color: var(--sage);
     }
     label.subject.corePick {
-      box-shadow: inset 4px 0 #c43246;
+      box-shadow: inset 4px 0 var(--amber);
     }
     label.subject.recommendedPick {
-      box-shadow: inset 4px 0 #3458d4;
+      box-shadow: inset 4px 0 var(--emerald);
     }
     label.subject input[type="checkbox"] {
       width: 18px;
       height: 18px;
       margin-top: 2px;
-      accent-color: var(--teal);
+      accent-color: var(--emerald);
       cursor: pointer;
     }
     .subName {
@@ -701,7 +701,7 @@
       color: var(--ink);
       line-height: 1.3;
     }
-    label.subject.selected .subName { color: #194941; }
+    label.subject.selected .subName { color: #124735; }
     .subMeta {
       display: flex;
       flex-wrap: wrap;
@@ -713,18 +713,18 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
+      background: #f1f6f4;
+      color: #355247;
+      border: 1px solid #c7dad2;
     }
-    .tag.credit { background: #dfe8f8; border-color: #aac0e6; color: #2849bb; }
-    .tag.core { background: #fee2e2; border-color: #fecaca; color: #991b1b; }
+    .tag.credit { background: #dcf1e8; border-color: #9ecdb8; color: #155c44; }
+    .tag.core { background: #ffedd5; border-color: #fed7aa; color: #9a3412; }
     .tag.rec { background: #e0f2fe; border-color: #bae6fd; color: #075985; }
 
     /* 필수 이수 기준 점검 표 */
     .tableWrap {
       overflow-x: auto;
-      border: 1px solid #c9d3e4;
+      border: 1px solid #c2d6cd;
       border-radius: 12px;
       margin-top: 10px;
     }
@@ -734,13 +734,13 @@
       font-size: 13px;
     }
     table.req-table th, table.req-table td {
-      border-bottom: 1px solid #dce4ef;
+      border-bottom: 1px solid #d9e7e1;
       padding: 9px 11px;
       text-align: left;
     }
     table.req-table th {
-      background: #ecf1fa;
-      color: #263f70;
+      background: #e8f4ee;
+      color: var(--forest-mid);
       font-weight: 800;
     }
     .reqStatus {
@@ -750,14 +750,14 @@
       font-size: 12px;
       font-weight: 800;
     }
-    .reqStatus.ok { background: #e3f3ef; color: #194941; }
+    .reqStatus.ok { background: #dcf2e8; color: #14573f; }
     .reqStatus.err { background: #fee2e2; color: #b91c1c; }
 
     /* PDF 제출 및 인쇄 영역 */
     .pdf-submit-box {
       margin-top: 16px;
-      border: 1px solid #c2d2eb;
-      background: #f5f8fe;
+      border: 1px solid #b5d4c6;
+      background: #f1f8f4;
       border-radius: 12px;
       padding: 16px;
       display: flex;
@@ -773,7 +773,7 @@
       align-items: center;
     }
     .student-inputs input {
-      border: 1px solid #bacbe3;
+      border: 1px solid #b2cbc0;
       border-radius: 9px;
       padding: 8px 12px;
       background: #fff;
@@ -801,13 +801,13 @@
       }
       #printSummary h1 {
         font-size: 20px;
-        color: #152b4e;
+        color: #123126;
         margin: 0 0 6px;
       }
       .printMeta {
         display: flex;
         justify-content: space-between;
-        border-bottom: 2px solid #263f70;
+        border-bottom: 2px solid #1d4d3c;
         padding-bottom: 8px;
         margin-bottom: 14px;
         font-weight: 700;
@@ -824,7 +824,7 @@
         text-align: left;
       }
       .report-table th {
-        background: #e8edf6 !important;
+        background: #e8f4ee !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -844,8 +844,8 @@
   <header class="merge-mast">
     <div class="merge-wrap">
       <div class="merge-top">
-        <span class="badge-pill"> 2022 개정 교육과정</span>
-        <span>진로 맞춤형 과목 선택</span>
+        <span class="badge-pill">호남제일고등학교 · 2022 개정 교육과정</span>
+        <span>진로 맞춤형 과목 선택 & 학업설계 시스템</span>
       </div>
       <div class="merge-heading">
         <div>
@@ -854,7 +854,7 @@
         </div>
         <div class="school-emblem">
           <strong>호남제일고등학교</strong>
-          <span>2027학년도 입학생 교육과정 편성표 기준</span>
+          <span>2022 개정 교육과정 편성표 기준</span>
         </div>
       </div>
     </div>
@@ -897,7 +897,7 @@
     <div class="container">
       <!-- 빠른 선택 칩 -->
       <div class="card">
-        <span class="quick-title">대표 계열·전공 바로보기 <small>클릭하면 권장과목과 우리 학교 개설 여부를 바로 확인합니다</small></span>
+        <span class="quick-title">대표 계열·전공 바로보기 <small>클릭하면 권장과목과 본교 개설 여부를 바로 확인합니다</small></span>
         <div class="chips" id="quickChips"></div>
       </div>
 
@@ -917,7 +917,7 @@
             <div class="label">추천 학업설계 조합</div>
             <div class="choice" id="resHeroCombo">핵심 과목 중심 설계</div>
           </div>
-          <button class="btn-crimson" type="button" onclick="applyMajorToPlanner()">
+          <button class="btn-accent" type="button" onclick="applyMajorToPlanner()">
             이 전공 권장과목 학업설계에 반영하기 →
           </button>
         </div>
@@ -938,10 +938,10 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
-            <h3 style="margin:0; font-size:18px; color:var(--navy-mid);">전공별 대학 권장과목 데이터베이스</h3>
+            <h3 style="margin:0; font-size:18px; color:var(--forest-mid);">전공별 대학 권장과목 데이터베이스</h3>
             <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">계열을 선택하거나 키워드로 검색하여 상세 권장과목을 비교해 보세요.</p>
           </div>
-          <span id="tableCountBadge" style="background:var(--sky); color:var(--blue-dark); padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:800;">총 0개 전공</span>
+          <span id="tableCountBadge" style="background:var(--mint-bg); color:var(--emerald-dark); padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:800;">총 0개 전공</span>
         </div>
 
         <div class="excel-filters">
@@ -983,7 +983,7 @@
       <div class="merge-recs" id="plannerGoalBanner">
         <div class="merge-recommend-head">
           <h2 id="goalPlanTitle">목표 전공: 미설정 (자유 설계 모드)</h2>
-          <button class="btn-crimson" id="applyGoalBtn" type="button" onclick="applyMajorToPlanner()" disabled>권장과목 자동 체크</button>
+          <button class="btn-accent" id="applyGoalBtn" type="button" onclick="applyMajorToPlanner()" disabled>권장과목 자동 체크</button>
           <button class="btn-secondary" type="button" onclick="clearAllSelections()">선택 초기화</button>
           <button class="btn-secondary" type="button" onclick="switchTab('explorer')" style="margin-left:auto;">← 전공 변경하기</button>
         </div>
@@ -994,7 +994,7 @@
 
       <!-- 실시간 이수학점 현황 대시보드 -->
       <div class="card">
-        <h2 style="margin:0 0 4px; font-size:20px; color:var(--navy-mid);">이수학점 현황 및 졸업 요건 점검</h2>
+        <h2 style="margin:0 0 4px; font-size:20px; color:var(--forest-mid);">이수학점 현황 및 졸업 요건 점검</h2>
         <p style="margin:0; font-size:13px; color:var(--muted);">2022 개정 교육과정 기준 교과 이수학점 174학점(창의적 체험활동 18학점 별도, 총 192학점) 충족 여부를 실시간으로 확인합니다.</p>
 
         <div class="stats">
@@ -1007,19 +1007,19 @@
           <div class="stat">
             <span class="stat-label">1~3학년 학교 지정학점</span>
             <b id="statFixedCredit">0학점</b>
-            <div class="meter"><div style="width:100%; background:#52647e;"></div></div>
+            <div class="meter"><div style="width:100%; background:#4b665c;"></div></div>
             <small style="color:var(--muted); font-size:11.5px;">공통 및 필수 지정 과목</small>
           </div>
           <div class="stat">
             <span class="stat-label">학생 선택 이수학점</span>
             <b id="statElectiveCredit">0학점</b>
-            <div class="meter"><div id="barElective" style="background:var(--teal);"></div></div>
+            <div class="meter"><div id="barElective" style="background:var(--sage);"></div></div>
             <small id="statElectiveNote" style="color:var(--muted); font-size:11.5px;">선택과목 그룹 합계</small>
           </div>
           <div class="stat">
             <span class="stat-label">선택 그룹 조건 충족</span>
             <b id="statGroupValid">0 / 0</b>
-            <div class="meter"><div id="barGroup" style="background:#2455cd;"></div></div>
+            <div class="meter"><div id="barGroup" style="background:var(--emerald);"></div></div>
             <small id="statGroupNote" style="color:var(--muted); font-size:11.5px;">학기별 선택 규칙 점검</small>
           </div>
         </div>
@@ -1029,13 +1029,13 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <h2 style="margin:0 0 4px; font-size:20px; color:var(--navy-mid);">학년·학기별 교육과정 편성 및 과목 선택</h2>
+            <h2 style="margin:0 0 4px; font-size:20px; color:var(--forest-mid);">학년·학기별 교육과정 편성 및 과목 선택</h2>
             <p style="margin:0; font-size:13px; color:var(--muted);">각 학기별 선택과목군의 안내(택N)에 맞게 희망 과목을 체크하세요.</p>
           </div>
           <div style="display:flex; gap:8px; font-size:12px; font-weight:700;">
-            <span style="padding:3px 9px; border-radius:6px; background:#fff; border:1px solid #cbd5e1; border-left:4px solid #c43246;">핵심 권장</span>
-            <span style="padding:3px 9px; border-radius:6px; background:#fff; border:1px solid #cbd5e1; border-left:4px solid #3458d4;">일반 권장</span>
-            <span style="padding:3px 9px; border-radius:6px; background:var(--teal-bg); border:1px solid var(--teal); color:#194941;">선택 완료</span>
+            <span style="padding:3px 9px; border-radius:6px; background:#fff; border:1px solid #cbd5e1; border-left:4px solid var(--amber);">핵심 권장</span>
+            <span style="padding:3px 9px; border-radius:6px; background:#fff; border:1px solid #cbd5e1; border-left:4px solid var(--emerald);">일반 권장</span>
+            <span style="padding:3px 9px; border-radius:6px; background:var(--sage-bg); border:1px solid var(--sage); color:#124735;">선택 완료</span>
           </div>
         </div>
 
@@ -1044,7 +1044,7 @@
 
       <!-- 교과 영역별 필수 이수학점 점검표 -->
       <div class="card">
-        <h2 style="margin:0 0 4px; font-size:19px; color:var(--navy-mid);">교과(군)별 필수 이수학점 충족 현황</h2>
+        <h2 style="margin:0 0 4px; font-size:19px; color:var(--forest-mid);">교과(군)별 필수 이수학점 충족 현황</h2>
         <p style="margin:0; font-size:13px; color:var(--muted);">2022 개정 교육과정 최소 필수 이수학점 기준 달성 여부를 자동으로 계산합니다.</p>
         <div class="tableWrap">
           <table class="req-table">
@@ -1065,13 +1065,13 @@
       <div class="card">
         <div class="pdf-submit-box">
           <div>
-            <h3 style="margin:0 0 4px; font-size:16.5px; color:var(--navy-mid);">학업설계 결과서 PDF 저장 및 인쇄</h3>
+            <h3 style="margin:0 0 4px; font-size:16.5px; color:var(--forest-mid);">학업설계 결과서 PDF 저장 및 인쇄</h3>
             <p style="margin:0; font-size:13px; color:var(--muted);">학번과 이름을 입력한 뒤 인쇄 버튼을 누르면 A4 제출용 양식으로 PDF 저장이 가능합니다.</p>
           </div>
           <div class="student-inputs">
             <input type="text" id="studentId" placeholder="학번 (예: 10101)" aria-label="학번">
             <input type="text" id="studentName" placeholder="이름 (예: 홍길동)" aria-label="이름">
-            <button class="btn-crimson" type="button" onclick="printStudyPlan()">PDF 저장 / 인쇄하기</button>
+            <button class="btn-accent" type="button" onclick="printStudyPlan()">PDF 저장 / 인쇄하기</button>
           </div>
         </div>
       </div>
@@ -1121,7 +1121,6 @@
   </footer>
 
   <script>
-    // 1. 전공 및 대학 권장과목 데이터
     const MAJORS_DATA = [
       {
         id: 'cs',
@@ -1197,7 +1196,6 @@
       }
     ];
 
-    // 2. 호남제일고 2022 개정 교육과정 편성 모델 (학기별 지정 + 선택과목군)
     const CURRICULUM_TERMS = [
       {
         termId: '1-1',
@@ -1383,7 +1381,6 @@
       }
     ];
 
-    // 2022 개정 교육과정 최소 필수 이수학점 기준
     const REQUIRED_STANDARDS = [
       { area: '국·수·영', label: '국어·수학·영어 교과(군)', min: 81 },
       { area: '탐구', label: '사회(역사/도덕 포함)·과학 교과(군)', min: 32 },
@@ -1391,18 +1388,15 @@
       { area: '생활·교양', label: '기술·가정/정보/제2외국어/교양', min: 16 }
     ];
 
-    // 상태 관리
     let currentMajor = null;
-    let selectedSubjects = new Set(); // key: `${groupId}::${subjectName}`
+    let selectedSubjects = new Set();
 
-    // 모든 개설 과목 목록 추출 (유무 판별용)
     const ALL_OFFERED_NAMES = new Set();
     CURRICULUM_TERMS.forEach(t => {
       t.fixed.forEach(s => ALL_OFFERED_NAMES.add(s.name));
       t.choiceGroups.forEach(g => g.options.forEach(o => ALL_OFFERED_NAMES.add(o.name)));
     });
 
-    // 초기화
     function init() {
       renderQuickChips();
       renderMajorTable();
@@ -1414,7 +1408,6 @@
       });
     }
 
-    // 탭 전환
     function switchTab(tabName) {
       const isExp = tabName === 'explorer';
       document.getElementById('explorer').hidden = !isExp;
@@ -1424,7 +1417,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 빠른 선택 칩 렌더링
     function renderQuickChips() {
       const wrap = document.getElementById('quickChips');
       wrap.innerHTML = MAJORS_DATA.map(m => `
@@ -1432,7 +1424,6 @@
       `).join('');
     }
 
-    // 검색 실행
     function searchMajor() {
       const q = document.getElementById('majorSearchInput').value.trim();
       if (!q) return;
@@ -1448,7 +1439,6 @@
       }
     }
 
-    // 전공 선택 및 상세 패널 표시
     function selectMajor(majorId) {
       const major = MAJORS_DATA.find(m => m.id === majorId);
       if (!major) return;
@@ -1473,7 +1463,6 @@
       card.hidden = false;
       card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-      // 플래너 상단 배너 업데이트
       document.getElementById('goalPlanTitle').textContent = `목표 전공: ${major.name} (${major.field})`;
       document.getElementById('goalPlanDesc').textContent = `핵심 권장: ${major.core.join(', ')} / 일반 권장: ${major.rec.join(', ')}`;
       document.getElementById('applyGoalBtn').disabled = false;
@@ -1486,7 +1475,6 @@
       document.getElementById('majorResultCard').hidden = true;
     }
 
-    // 전공 데이터베이스 표 렌더링
     function renderMajorTable() {
       const field = document.getElementById('fieldFilter').value;
       const kw = document.getElementById('tableKeyword').value.trim().toLowerCase();
@@ -1513,7 +1501,7 @@
           <td>${m.core.join(', ')}</td>
           <td>${m.rec.join(', ')}</td>
           <td>
-            <button type="button" class="btn-crimson" style="font-size:11.5px; padding:5px 9px;" onclick="selectMajorAndGo('${m.id}')">
+            <button type="button" class="btn-accent" style="font-size:11.5px; padding:5px 9px;" onclick="selectMajorAndGo('${m.id}')">
               설계 반영
             </button>
           </td>
@@ -1532,17 +1520,14 @@
       switchTab('planner');
     }
 
-    // 선택한 전공의 권장과목을 학업설계 플래너에 자동 반영
     function applyMajorToPlanner() {
       if (!currentMajor) return;
       const targets = new Set([...currentMajor.core, ...currentMajor.rec]);
 
       CURRICULUM_TERMS.forEach(term => {
         term.choiceGroups.forEach(group => {
-          // 현재 그룹에서 이미 선택된 수 계산
           let currentCount = group.options.filter(o => selectedSubjects.has(`${group.groupId}::${o.name}`)).length;
 
-          // 핵심 권장과목 우선 체크, 이후 일반 권장과목 체크
           const orderedOptions = [...group.options].sort((a, b) => {
             const aCore = currentMajor.core.includes(a.name) ? 0 : (currentMajor.rec.includes(a.name) ? 1 : 2);
             const bCore = currentMajor.core.includes(b.name) ? 0 : (currentMajor.rec.includes(b.name) ? 1 : 2);
@@ -1570,7 +1555,6 @@
       updateCalculations();
     }
 
-    // 2단계: 학기별 편성표 렌더링
     function renderPlanner() {
       const container = document.getElementById('semesterContainer');
       const coreSet = new Set(currentMajor ? currentMajor.core : []);
@@ -1669,7 +1653,6 @@
       updateCalculations();
     }
 
-    // 실시간 학점 및 필수 이수 기준 계산
     function updateCalculations() {
       let fixedTotal = 0;
       let electiveTotal = 0;
@@ -1731,7 +1714,6 @@
       document.getElementById('barElective').style.width = `${Math.min(100, Math.round((electiveTotal / 96) * 100))}%`;
       document.getElementById('barGroup').style.width = `${totalGroups ? Math.round((validGroups / totalGroups) * 100) : 0}%`;
 
-      // 필수 이수 기준 표 업데이트
       const reqBody = document.getElementById('requiredTableBody');
       reqBody.innerHTML = REQUIRED_STANDARDS.map(std => {
         const earned = areaTotals[std.area] || 0;
@@ -1747,7 +1729,6 @@
       }).join('');
     }
 
-    // A4 인쇄 양식 채우기 및 출력 호출
     function printStudyPlan() {
       const sid = document.getElementById('studentId').value.trim() || '____________';
       const sname = document.getElementById('studentName').value.trim() || '____________';
