@@ -1210,7 +1210,7 @@
           { name: '통합과학1', credit: 4, area: '탐구' },
           { name: '과학탐구실험1', credit: 1, area: '탐구' },
           { name: '체육1', credit: 2, area: '체육·예술' },
-          { name: '음악', credit: 3, area: '체육·예술' }
+          { name: '음악','미술', credit: 3, area: '체육·예술' }
         ],
         choiceGroups: []
       },
@@ -1227,7 +1227,7 @@
           { name: '통합과학2', credit: 4, area: '탐구' },
           { name: '과학탐구실험2', credit: 1, area: '탐구' },
           { name: '체육2', credit: 2, area: '체육·예술' },
-          { name: '미술', credit: 3, area: '체육·예술' }
+          { name: '음악','미술', credit: 3, area: '체육·예술' }
         ],
         choiceGroups: []
       },
@@ -1239,19 +1239,34 @@
           { name: '문학', credit: 4, area: '국·수·영' },
           { name: '대수', credit: 4, area: '국·수·영' },
           { name: '영어Ⅰ', credit: 4, area: '국·수·영' },
+          { name: '생태와 환경', credit: 2, area: '교양' },
           { name: '운동과 건강', credit: 2, area: '체육·예술' }
         ],
         choiceGroups: [
           {
             groupId: '2-1-A',
-            title: '2학년 1학기 일반선택(탐구·수학)',
-            pickCount: 3,
+            title: '2학년 1학기 기초교과(국.수.영)',
+            pickCount: 1,
             options: [
-              { name: '미적분Ⅰ', credit: 4, area: '국·수·영' },
+              { name: '주제탐구 독서', credit: 4, area: '국·수·영' },
+              { name: '독서토론과 글쓰기', credit: 3, area: '국·수·영' },
+              { name: '기하', credit: 4, area: '국·수·영' },
+              { name: '경제수학', credit: 3, area: '국·수·영' },
+              { name: '인공지능 수학', credit: 3, area: '국·수·영' },
+              { name: '실생활 영어 회화', credit: 3, area: '국·수·영' },
+              { name: '영어 발표와 토론', credit: 4, area: '국·수·영' },
+            ]
+          },
+          {
+            groupId: '2-1-B',
+            title: '2학년 1학기 탐구선택(사회,과학)',
+            pickCount: 2,
+            options: [
               { name: '세계시민과 지리', credit: 4, area: '탐구' },
+              { name: '도시의 미래탐구', credit: 4, area: '탐구' },
               { name: '세계사', credit: 4, area: '탐구' },
-              { name: '사회와 문화', credit: 4, area: '탐구' },
-              { name: '현대사회와 윤리', credit: 4, area: '탐구' },
+              { name: '정치', credit: 4, area: '탐구' },
+              { name: '경제', credit: 4, area: '탐구' },
               { name: '물리학', credit: 4, area: '탐구' },
               { name: '화학', credit: 4, area: '탐구' },
               { name: '생명과학', credit: 4, area: '탐구' },
@@ -1259,14 +1274,14 @@
             ]
           },
           {
-            groupId: '2-1-B',
+            groupId: '2-1-C',
             title: '2학년 1학기 생활·교양·정보 선택',
             pickCount: 1,
             options: [
-              { name: '일본어', credit: 3, area: '생활·교양' },
-              { name: '중국어', credit: 3, area: '생활·교양' },
+              { name: '일본어', credit: 3, area: '제2외국어' },
+              { name: '중국어', credit: 3, area: '제2외국어' },
               { name: '정보', credit: 3, area: '생활·교양' },
-              { name: '인공지능 기초', credit: 3, area: '생활·교양' }
+              { name: '한문', credit: 3, area: '생활·교양' }
             ]
           }
         ]
