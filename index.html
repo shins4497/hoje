@@ -1667,7 +1667,11 @@
           return `
             <div class="choice-group">
               <div class="groupHead">
-                <h5>${group.title} <small style="color:var(--muted); font-weight:600;">(${group.pickCount}과목 선택)</small></h5>
+               <h5> ${group.title}
+  <small style="color:var(--muted); font-weight:600;">
+    (${group.pickCount}과목 선택)${group.options.some(o => o.name.includes('(N)')) ? ' * (N)은 사회과학 융합선택과목으로 등급산출이 되지 않으며 성취도만 표기됩니다.' : ''}
+  </small>
+</h5>
                 <span class="group-badge ${badgeClass}">${count} / ${group.pickCount}과목 선택됨</span>
               </div>
               <div class="subjects-grid">${optionsHTML}</div>
