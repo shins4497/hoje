@@ -1,4 +1,4 @@
-<index html>
+<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -1045,13 +1045,13 @@
       <!-- 교과 영역별 필수 이수학점 점검표 -->
       <div class="card">
         <h2 style="margin:0 0 4px; font-size:19px; color:var(--forest-mid);">교과(군)별 필수 이수학점 충족 현황</h2>
-        <p style="margin:0; font-size:13px; color:var(--muted);">2022 개정 교육과정 최소 필수 이수학점 기준 달성 여부를 자동으로 계산합니다.</p>
+        <p style="margin:0; font-size:13px; color:var(--muted);">2022 개정 교육과정 교과(군)별 이수학점 기준(국·수·영 81학점 이하, 탐구·체육·예술·생활·교양 최소 기준) 달성 여부를 자동으로 계산합니다.</p>
         <div class="tableWrap">
           <table class="req-table">
             <thead>
               <tr>
                 <th>교과 영역</th>
-                <th>최소 필수 기준</th>
+                <th>필수 기준</th>
                 <th>현재 이수학점</th>
                 <th>충족 여부</th>
               </tr>
@@ -1105,7 +1105,7 @@
         <thead>
           <tr>
             <th>교과 영역</th>
-            <th>최소 필수 기준</th>
+            <th>필수 기준</th>
             <th>설계 이수학점</th>
             <th>판정</th>
           </tr>
@@ -1254,7 +1254,7 @@
               { name: '경제수학', credit: 3, area: '국·수·영' },
               { name: '인공지능 수학', credit: 3, area: '국·수·영' },
               { name: '실생활 영어 회화', credit: 3, area: '국·수·영' },
-              { name: '영어 발표와 토론', credit: 4, area: '국·수·영' },
+              { name: '영어 발표와 토론', credit: 4, area: '국·수·영' }
             ]
           },
           {
@@ -1301,7 +1301,7 @@
         choiceGroups: [
           {
             groupId: '2-2-A',
-            title: '2학년 1학기 기초교과(국·수·영)',
+            title: '2학년 2학기 기초교과(국·수·영)',
             pickCount: 1,
             options: [
               { name: '주제탐구 독서', credit: 4, area: '국·수·영' },
@@ -1310,7 +1310,7 @@
               { name: '미적분Ⅱ', credit: 4, area: '국·수·영' },
               { name: '인공지능 수학', credit: 3, area: '국·수·영' },
               { name: '세계 문화와 영어', credit: 3, area: '국·수·영' },
-              { name: '영어 발표와 토론', credit: 4, area: '국·수·영' },
+              { name: '영어 발표와 토론', credit: 4, area: '국·수·영' }
             ]
           },
           {
@@ -1332,7 +1332,7 @@
               { name: '역학과 에너지', credit: 4, area: '탐구' },
               { name: '물질과 에너지', credit: 4, area: '탐구' },
               { name: '세포와 물질대사', credit: 4, area: '탐구' },
-              { name: '지구시스템과학', credit: 4, area: '탐구' },
+              { name: '지구시스템과학', credit: 4, area: '탐구' }
             ]
           },
           {
@@ -1344,7 +1344,7 @@
               { name: '중국어 회화', credit: 3, area: '생활·교양' },
               { name: '언어생활과 한자', credit: 3, area: '생활·교양' },
               { name: '정보', credit: 3, area: '생활·교양' },
-              { name: '인공지능 기초', credit: 3, area: '생활·교양' },
+              { name: '인공지능 기초', credit: 3, area: '생활·교양' }
             ]
           }
         ]
@@ -1380,10 +1380,6 @@
               { name: '화학 반응의 세계', credit: 4, area: '탐구' },
               { name: '생물의 유전', credit: 4, area: '탐구' },
               { name: '행성 우주과학', credit: 4, area: '탐구' },
-              { name: '고급 물리학', credit: 4, area: '탐구' },
-              { name: '고급 화학', credit: 4, area: '탐구' },
-              { name: '고급 생명과학', credit: 4, area: '탐구' },
-              { name: '고급 지구과학', credit: 4, area: '탐구' },
               { name: '융합과학 탐구(N)', credit: 3, area: '탐구' },
               { name: '기후 변화와 환경 생태(N)', credit: 3, area: '탐구' },
               { name: '인공지능 기초', credit: 3, area: '생활·교양' },
@@ -1750,7 +1746,6 @@
     }
 
     function toggleSubject(key, checkboxEl) {
-      // 이미 체크되어 있는 과목을 해제하는 경우
       if (selectedSubjects.has(key)) {
         selectedSubjects.delete(key);
         renderPlanner();
@@ -1852,13 +1847,18 @@
       const reqBody = document.getElementById('requiredTableBody');
       reqBody.innerHTML = REQUIRED_STANDARDS.map(std => {
         const earned = areaTotals[std.area] || 0;
-        const ok = earned >= std.min;
+        const isMax = std.max !== undefined;
+        const ok = isMax ? (earned <= std.max) : (earned >= std.min);
+        const ruleText = isMax ? `${std.max}학점 이하` : `${std.min}학점 이상`;
+        const statusText = ok
+          ? '충족 완료'
+          : (isMax ? `${earned - std.max}학점 초과` : `${std.min - earned}학점 부족`);
         return `
           <tr>
             <td><strong>${std.label}</strong></td>
-            <td>${std.min}학점 이상</td>
+            <td>${ruleText}</td>
             <td><strong>${earned}학점</strong></td>
-            <td><span class="reqStatus ${ok ? 'ok' : 'err'}">${ok ? '충족 완료' : `${std.min - earned}학점 부족`}</span></td>
+            <td><span class="reqStatus ${ok ? 'ok' : 'err'}">${statusText}</span></td>
           </tr>
         `;
       }).join('');
@@ -1907,13 +1907,18 @@
 
       document.getElementById('printReqBody').innerHTML = REQUIRED_STANDARDS.map(std => {
         const earned = areaTotals[std.area] || 0;
-        const ok = earned >= std.min;
+        const isMax = std.max !== undefined;
+        const ok = isMax ? (earned <= std.max) : (earned >= std.min);
+        const ruleText = isMax ? `${std.max}학점 이하` : `${std.min}학점 이상`;
+        const statusText = ok
+          ? '충족'
+          : (isMax ? `초과 (+${earned - std.max})` : `부족 (-${std.min - earned})`);
         return `
           <tr>
             <td>${std.label}</td>
-            <td>${std.min}학점 이상</td>
+            <td>${ruleText}</td>
             <td>${earned}학점</td>
-            <td>${ok ? '충족' : `부족 (-${std.min - earned})`}</td>
+            <td>${statusText}</td>
           </tr>
         `;
       }).join('');
