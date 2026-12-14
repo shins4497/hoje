@@ -1,4 +1,4 @@
-<index html>
+<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -1030,7 +1030,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <h2 style="margin:0 0 4px; font-size:20px; color:var(--forest-mid);">학년·학기별 교육과정 편성 및 과목 선택</h2>
-            <p style="margin:0; font-size:13px; color:var(--muted);">각 학기별 선택과목군의 안내(택N)에 맞게 희망 과목을 체크하세요.</p>
+            <p style="margin:0; font-size:13px; color:var(--muted);">각 학기별 선택과목군의 안내(택N)에 맞게 희망 과목을 체크하세요. 동일 과목은 한 학기만 선택할 수 있습니다.</p>
           </div>
           <div style="display:flex; gap:8px; font-size:12px; font-weight:700;">
             <span style="padding:3px 9px; border-radius:6px; background:#fff; border:1px solid #cbd5e1; border-left:4px solid var(--amber);">핵심 권장</span>
@@ -1292,19 +1292,19 @@
         grade: 2,
         label: '2학년 2학기',
         fixed: [
-             { name: '화법과 언어', credit: 4, area: '국·수·영' },
-             { name: '미적분Ⅰ', credit: 4, area: '국·수·영' },
-             { name: '영어Ⅱ', credit: 4, area: '국·수·영' },
-             { name: '인간과 심리', credit: 2, area: '생활·교양' },
-             { name: '스포츠 생활2', credit: 2, area: '체육·예술' }
+          { name: '화법과 언어', credit: 4, area: '국·수·영' },
+          { name: '미적분Ⅰ', credit: 4, area: '국·수·영' },
+          { name: '영어Ⅱ', credit: 4, area: '국·수·영' },
+          { name: '인간과 심리', credit: 2, area: '생활·교양' },
+          { name: '스포츠 생활2', credit: 2, area: '체육·예술' }
         ],
         choiceGroups: [
           {
             groupId: '2-2-A',
             title: '2학년 1학기 기초교과(국·수·영)',
-            pickCount: 1 ,
+            pickCount: 1,
             options: [
-             { name: '주제탐구 독서', credit: 4, area: '국·수·영' },
+              { name: '주제탐구 독서', credit: 4, area: '국·수·영' },
               { name: '독서토론과 글쓰기', credit: 3, area: '국·수·영' },
               { name: '기하', credit: 4, area: '국·수·영' },
               { name: '미적분Ⅱ', credit: 4, area: '국·수·영' },
@@ -1316,7 +1316,7 @@
           {
             groupId: '2-2-B',
             title: '2학년 2학기 탐구선택(사회,과학)',
-         pickCount: 2,
+            pickCount: 2,
             options: [
               { name: '세계시민과 지리', credit: 4, area: '탐구' },
               { name: '도시의 미래탐구', credit: 4, area: '탐구' },
@@ -1336,7 +1336,7 @@
             ]
           },
           {
-            groupId: '2-2-Ｃ' ,
+            groupId: '2-2-Ｃ',
             title: '2학년 2학기 생활·교양·정보 선택',
             pickCount: 1,
             options: [
@@ -1387,10 +1387,10 @@
               { name: '한문고전 읽기', credit: 3, area: '생활·교양' },
               { name: '교육의 이해', credit: 3, area: '생활·교양' },
               { name: '인간과 경제활동', credit: 3, area: '생활·교양' },
-              { name: '보건', credit: 3, area: '생활·교양' }                                
+              { name: '보건', credit: 3, area: '생활·교양' }
             ]
           }
-         ]
+        ]
       },
       {
         termId: '3-2',
@@ -1461,6 +1461,31 @@
       t.fixed.forEach(s => ALL_OFFERED_NAMES.add(s.name));
       t.choiceGroups.forEach(g => g.options.forEach(o => ALL_OFFERED_NAMES.add(o.name)));
     });
+
+    // 과목명 정규화 함수: (N) 표기 및 띄어쓰기 차이를 제외한 동일 과목 판별용
+    function normalizeSubjectName(name) {
+      return String(name).replace(/\(N\)/g, '').replace(/\s+/g, '').trim();
+    }
+
+    // 전체 학기에 걸쳐 이미 선택된 과목명(정규화 기준) 집합 반환
+    function getSelectedNormalizedNames() {
+      const names = new Set();
+      selectedSubjects.forEach(key => {
+        const subjectName = key.split('::')[1];
+        if (subjectName) names.add(normalizeSubjectName(subjectName));
+      });
+      return names;
+    }
+
+    // groupId로 선택과목군 객체 찾기
+    function findChoiceGroup(groupId) {
+      for (const term of CURRICULUM_TERMS) {
+        for (const group of term.choiceGroups) {
+          if (group.groupId === groupId) return group;
+        }
+      }
+      return null;
+    }
 
     function init() {
       renderQuickChips();
@@ -1588,6 +1613,7 @@
     function applyMajorToPlanner() {
       if (!currentMajor) return;
       const targets = new Set([...currentMajor.core, ...currentMajor.rec]);
+      const alreadyPickedNames = getSelectedNormalizedNames();
 
       CURRICULUM_TERMS.forEach(term => {
         term.choiceGroups.forEach(group => {
@@ -1601,8 +1627,15 @@
 
           orderedOptions.forEach(opt => {
             const key = `${group.groupId}::${opt.name}`;
-            if (targets.has(opt.name) && !selectedSubjects.has(key) && currentCount < group.pickCount) {
+            const normName = normalizeSubjectName(opt.name);
+            if (
+              targets.has(opt.name) &&
+              !selectedSubjects.has(key) &&
+              !alreadyPickedNames.has(normName) &&
+              currentCount < group.pickCount
+            ) {
               selectedSubjects.add(key);
+              alreadyPickedNames.add(normName);
               currentCount++;
             }
           });
@@ -1650,7 +1683,7 @@
 
             return `
               <label class="subject${extraClass}">
-                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSubject('${key}')">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSubject('${key}', this)">
                 <div>
                   <div class="subName">${opt.name}</div>
                   <div class="subMeta">
@@ -1667,11 +1700,11 @@
           return `
             <div class="choice-group">
               <div class="groupHead">
-               <h5> ${group.title}
-  <small style="color:var(--muted); font-weight:600;">
-    (${group.pickCount}과목 선택)${group.options.some(o => o.name.includes('(N)')) ? ' * (N)은 사회과학 융합선택과목으로 등급산출이 되지 않으며 성취도만 표기됩니다.' : ''}
-  </small>
-</h5>
+                <h5>${group.title}
+                  <small style="color:var(--muted); font-weight:600;">
+                    (${group.pickCount}과목 선택)${group.options.some(o => o.name.includes('(N)')) ? ' * (N)은 사회과학 융합선택과목으로 등급산출이 되지 않으며 성취도만 표기됩니다.' : ''}
+                  </small>
+                </h5>
                 <span class="group-badge ${badgeClass}">${count} / ${group.pickCount}과목 선택됨</span>
               </div>
               <div class="subjects-grid">${optionsHTML}</div>
@@ -1712,12 +1745,41 @@
       }).join('');
     }
 
-    function toggleSubject(key) {
+    function toggleSubject(key, checkboxEl) {
+      // 이미 체크되어 있는 과목을 해제하는 경우
       if (selectedSubjects.has(key)) {
         selectedSubjects.delete(key);
-      } else {
-        selectedSubjects.add(key);
+        renderPlanner();
+        updateCalculations();
+        return;
       }
+
+      const [groupId, subjectName] = key.split('::');
+      const normTargetName = normalizeSubjectName(subjectName);
+
+      // 1. 다른 학기(또는 다른 선택군)에서 이미 동일한 과목을 신청했는지 검사
+      const alreadyPickedNames = getSelectedNormalizedNames();
+      if (alreadyPickedNames.has(normTargetName)) {
+        if (checkboxEl) checkboxEl.checked = false;
+        alert('이미 신청한 과목입니다.');
+        return;
+      }
+
+      // 2. 해당 선택과목군의 최대 선택 가능 과목 수(pickCount) 초과 여부 검사
+      const group = findChoiceGroup(groupId);
+      if (group) {
+        const currentGroupCount = group.options.filter(o =>
+          selectedSubjects.has(`${group.groupId}::${o.name}`)
+        ).length;
+
+        if (currentGroupCount >= group.pickCount) {
+          if (checkboxEl) checkboxEl.checked = false;
+          alert(`최대 ${group.pickCount}과목 선택입니다.`);
+          return;
+        }
+      }
+
+      selectedSubjects.add(key);
       renderPlanner();
       updateCalculations();
     }
