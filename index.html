@@ -39,6 +39,7 @@
       transition: background .18s, border-color .18s, box-shadow .18s, transform .18s;
     }
     button { cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
     button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 3px solid #2b8a6b;
       outline-offset: 2px;
@@ -202,12 +203,12 @@
       background: var(--emerald);
       color: #fff;
       border: 1px solid var(--emerald-dark);
-      border-radius: 10px;
-      padding: 10px 16px;
+      border-radius: 9px;
+      padding: 8px 15px;
       font-weight: 800;
       box-shadow: 0 4px 10px #1f7a5c22;
     }
-    .btn-primary:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+    .btn-primary:hover:not(:disabled) { background: var(--emerald-dark); }
     .btn-accent {
       background: var(--amber);
       color: #fff;
@@ -217,7 +218,6 @@
       font-weight: 800;
     }
     .btn-accent:hover:not(:disabled) { background: var(--amber-dark); }
-    .btn-accent:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-secondary {
       background: #fff;
       color: var(--forest-mid);
@@ -777,7 +777,7 @@
       border-radius: 9px;
       padding: 8px 12px;
       background: #fff;
-      width: 150px;
+      width: 145px;
     }
 
     .merge-foot {
@@ -1061,17 +1061,18 @@
         </div>
       </div>
 
-      <!-- 학생 정보 입력 및 PDF 인쇄 제출 -->
+      <!-- 학생 정보 입력 및 PDF 인쇄 / 구글 드라이브 저장 -->
       <div class="card">
         <div class="pdf-submit-box">
           <div>
-            <h3 style="margin:0 0 4px; font-size:16.5px; color:var(--forest-mid);">학업설계 결과서 PDF 저장 및 인쇄</h3>
-            <p style="margin:0; font-size:13px; color:var(--muted);">학번과 이름을 입력한 뒤 인쇄 버튼을 누르면 A4 제출용 양식으로 PDF 저장이 가능합니다.</p>
+            <h3 style="margin:0 0 4px; font-size:16.5px; color:var(--forest-mid);">학업설계 결과서 PDF 저장 및 제출</h3>
+            <p style="margin:0; font-size:13px; color:var(--muted);">학번과 이름을 입력한 뒤 PC로 저장하거나 구글 드라이브 지정 폴더로 바로 전송할 수 있습니다.</p>
           </div>
           <div class="student-inputs">
             <input type="text" id="studentId" placeholder="학번 (예: 10101)" aria-label="학번">
             <input type="text" id="studentName" placeholder="이름 (예: 홍길동)" aria-label="이름">
             <button class="btn-accent" type="button" onclick="printStudyPlan()">PDF 저장 / 인쇄하기</button>
+            <button class="btn-primary" id="btnSaveDrive" type="button" onclick="savePdfToGoogleDrive()">구글 드라이브 PDF 저장</button>
           </div>
         </div>
       </div>
@@ -1121,6 +1122,9 @@
   </footer>
 
   <script>
+    // ★ 구글 드라이브 PDF 저장용 Apps Script 웹 앱 URL을 아래 따옴표 안에 붙여넣으세요 ★
+    const PDF_DRIVE_WEBAPP_URL = '여기에_웹앱_URL_붙여넣기';
+
     const MAJORS_DATA = [
       {
         id: 'cs',
@@ -1380,10 +1384,6 @@
               { name: '화학 반응의 세계', credit: 4, area: '탐구' },
               { name: '생물의 유전', credit: 4, area: '탐구' },
               { name: '행성 우주과학', credit: 4, area: '탐구' },
-              { name: '고급 물리학', credit: 4, area: '탐구' },
-              { name: '고급 화학', credit: 4, area: '탐구' },
-              { name: '고급 생명과학', credit: 4, area: '탐구' },
-              { name: '고급 지구과학', credit: 4, area: '탐구' },
               { name: '융합과학 탐구(N)', credit: 3, area: '탐구' },
               { name: '기후 변화와 환경 생태(N)', credit: 3, area: '탐구' },
               { name: '인공지능 기초', credit: 3, area: '생활·교양' },
@@ -1466,12 +1466,10 @@
       t.choiceGroups.forEach(g => g.options.forEach(o => ALL_OFFERED_NAMES.add(o.name)));
     });
 
-    // 과목명 정규화 함수: (N) 표기 및 띄어쓰기 차이를 제외한 동일 과목 판별용
     function normalizeSubjectName(name) {
       return String(name).replace(/\(N\)/g, '').replace(/\s+/g, '').trim();
     }
 
-    // 전체 학기에 걸쳐 이미 선택된 과목명(정규화 기준) 집합 반환
     function getSelectedNormalizedNames() {
       const names = new Set();
       selectedSubjects.forEach(key => {
@@ -1481,7 +1479,6 @@
       return names;
     }
 
-    // groupId로 선택과목군 객체 찾기
     function findChoiceGroup(groupId) {
       for (const term of CURRICULUM_TERMS) {
         for (const group of term.choiceGroups) {
@@ -1868,19 +1865,16 @@
       }).join('');
     }
 
-    function printStudyPlan() {
-      const sid = document.getElementById('studentId').value.trim() || '____________';
-      const sname = document.getElementById('studentName').value.trim() || '____________';
-
-      document.getElementById('printStudentInfo').textContent = `학번: ${sid}   성명: ${sname}`;
-      document.getElementById('printGoalInfo').textContent = currentMajor
+    function buildStudyPlanData() {
+      const sid = document.getElementById('studentId').value.trim();
+      const sname = document.getElementById('studentName').value.trim();
+      const goalText = currentMajor
         ? `희망 전공: ${currentMajor.name} (${currentMajor.field})`
         : '희망 전공: 자유 설계';
-      document.getElementById('printDateInfo').textContent = `작성일: ${new Date().toLocaleDateString('ko-KR')}`;
-
+      const dateText = new Date().toLocaleDateString('ko-KR');
       const areaTotals = { '국·수·영': 0, '탐구': 0, '체육·예술': 0, '생활·교양': 0 };
 
-      document.getElementById('printSemesterBody').innerHTML = CURRICULUM_TERMS.map(term => {
+      const semesterRows = CURRICULUM_TERMS.map(term => {
         const fixedNames = term.fixed.map(s => {
           areaTotals[s.area] += s.credit;
           return `${s.name}(${s.credit})`;
@@ -1909,7 +1903,7 @@
         `;
       }).join('');
 
-      document.getElementById('printReqBody').innerHTML = REQUIRED_STANDARDS.map(std => {
+      const reqRows = REQUIRED_STANDARDS.map(std => {
         const earned = areaTotals[std.area] || 0;
         const isMax = std.max !== undefined;
         const ok = isMax ? (earned <= std.max) : (earned >= std.min);
@@ -1927,7 +1921,106 @@
         `;
       }).join('');
 
+      return { sid, sname, goalText, dateText, semesterRows, reqRows };
+    }
+
+    function printStudyPlan() {
+      const { sid, sname, goalText, dateText, semesterRows, reqRows } = buildStudyPlanData();
+
+      document.getElementById('printStudentInfo').textContent = `학번: ${sid || '____________'}   성명: ${sname || '____________'}`;
+      document.getElementById('printGoalInfo').textContent = goalText;
+      document.getElementById('printDateInfo').textContent = `작성일: ${dateText}`;
+      document.getElementById('printSemesterBody').innerHTML = semesterRows;
+      document.getElementById('printReqBody').innerHTML = reqRows;
+
       window.print();
+    }
+
+    async function savePdfToGoogleDrive() {
+      if (!PDF_DRIVE_WEBAPP_URL || PDF_DRIVE_WEBAPP_URL.includes('여기에_웹앱_URL')) {
+        alert('관리자 설정 필요: 코드 상단의 PDF_DRIVE_WEBAPP_URL에 Google Apps Script 웹 앱 주소를 먼저 입력해 주세요.');
+        return;
+      }
+
+      const { sid, sname, goalText, dateText, semesterRows, reqRows } = buildStudyPlanData();
+
+      if (!sid || !sname) {
+        alert('학번과 이름을 먼저 입력해 주세요.');
+        return;
+      }
+
+      const htmlContent = `
+        <!doctype html>
+        <html lang="ko">
+        <head>
+          <meta charset="utf-8">
+          <style>
+            body { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 11px; color: #111; margin: 24px; }
+            h1 { font-size: 19px; color: #123126; margin: 0 0 8px; }
+            .meta { display: flex; justify-content: space-between; border-bottom: 2px solid #1d4d3c; padding-bottom: 6px; margin-bottom: 14px; font-weight: bold; }
+            h3 { font-size: 13px; margin: 14px 0 6px; color: #1d4d3c; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10.5px; }
+            th, td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; }
+            th { background-color: #e8f4ee; }
+          </style>
+        </head>
+        <body>
+          <h1>호남제일고등학교 개인별 학업설계 계획서</h1>
+          <div class="meta">
+            <span>학번: ${sid} &nbsp;&nbsp; 성명: ${sname}</span>
+            <span>${goalText}</span>
+            <span>작성일: ${dateText}</span>
+          </div>
+          <h3>1. 학기별 이수 과목 편성표</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:14%;">학년·학기</th>
+                <th style="width:36%;">학교 지정과목</th>
+                <th style="width:38%;">학생 선택과목</th>
+                <th style="width:12%;">학기 학점</th>
+              </tr>
+            </thead>
+            <tbody>${semesterRows}</tbody>
+          </table>
+          <h3>2. 교과 영역별 필수 이수학점 점검 결과</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>교과 영역</th>
+                <th>필수 기준</th>
+                <th>설계 이수학점</th>
+                <th>판정</th>
+              </tr>
+            </thead>
+            <tbody>${reqRows}</tbody>
+          </table>
+          <p style="text-align:right; margin-top:24px; font-weight:bold;">
+            위와 같이 나의 진로와 적성에 따른 학업설계 계획을 수립합니다. &nbsp;&nbsp; 학생 서명: ${sname} (인)
+          </p>
+        </body>
+        </html>
+      `;
+
+      const btn = document.getElementById('btnSaveDrive');
+      const originText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'PDF 생성 및 저장 중...';
+
+      try {
+        await fetch(PDF_DRIVE_WEBAPP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ studentId: sid, studentName: sname, htmlContent })
+        });
+        alert(`[${sid}_${sname}_학업설계계획서.pdf] 파일이 구글 드라이브 폴더에 저장되었습니다!`);
+      } catch (err) {
+        alert('저장 중 오류가 발생했습니다: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originText;
+      }
     }
 
     init();
