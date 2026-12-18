@@ -34,13 +34,13 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select {
+    button, input, select, textarea {
       font: inherit;
       transition: background .18s, border-color .18s, box-shadow .18s, transform .18s;
     }
     button { cursor: pointer; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    button:focus-visible, input:focus-visible, select:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 3px solid #2b8a6b;
       outline-offset: 2px;
     }
@@ -759,12 +759,31 @@
       border: 1px solid #b5d4c6;
       background: #f1f8f4;
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 14px;
+    }
+    .consult-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .consult-box label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--forest-mid);
+    }
+    .consult-box textarea {
+      width: 100%;
+      min-height: 90px;
+      border: 1px solid #b2cbc0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      color: var(--ink);
+      resize: vertical;
+      line-height: 1.5;
     }
     .student-inputs {
       display: flex;
@@ -777,7 +796,7 @@
       border-radius: 9px;
       padding: 8px 12px;
       background: #fff;
-      width: 145px;
+      width: 155px;
     }
 
     .merge-foot {
@@ -825,6 +844,17 @@
       }
       .report-table th {
         background: #e8f4ee !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-consult-box {
+        border: 1px solid #94a3b8;
+        border-radius: 6px;
+        padding: 10px 12px;
+        min-height: 54px;
+        background: #f8fafc !important;
+        white-space: pre-wrap;
+        word-break: break-word;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -1061,13 +1091,19 @@
         </div>
       </div>
 
-      <!-- 학생 정보 입력 및 PDF 인쇄 / 구글 드라이브 저장 -->
+      <!-- 학생 정보 입력, 상담 요청 내용 및 PDF 인쇄 / 구글 드라이브 저장 -->
       <div class="card">
         <div class="pdf-submit-box">
           <div>
             <h3 style="margin:0 0 4px; font-size:16.5px; color:var(--forest-mid);">학업설계 결과서 PDF 저장 및 제출</h3>
-            <p style="margin:0; font-size:13px; color:var(--muted);">학번과 이름을 입력한 뒤 PC로 저장하거나 구글 드라이브 지정 폴더로 바로 전송할 수 있습니다.</p>
+            <p style="margin:0; font-size:13px; color:var(--muted);">학번과 이름을 입력하고, 상담이 필요한 학생은 아래 상담 요청 내용을 작성한 뒤 인쇄하거나 구글 드라이브로 전송하세요.</p>
           </div>
+
+          <div class="consult-box">
+            <label for="consultRequest">상담 요청 내용 <span style="color:var(--muted); font-weight:500;">(상담이 필요한 학생만 작성)</span></label>
+            <textarea id="consultRequest" placeholder="예: 희망 전공과 관련된 선택과목 고민, 진로 변경 예정, 과목 난이도 문의 등 선생님과 상담하고 싶은 내용을 자유롭게 작성해 주세요."></textarea>
+          </div>
+
           <div class="student-inputs">
             <input type="text" id="studentId" placeholder="학번 (예: 10101)" aria-label="학번">
             <input type="text" id="studentName" placeholder="이름 (예: 홍길동)" aria-label="이름">
@@ -1113,6 +1149,10 @@
         </thead>
         <tbody id="printReqBody"></tbody>
       </table>
+
+      <h3 style="margin:14px 0 6px;">3. 상담 요청 내용</h3>
+      <div id="printConsultBody" class="print-consult-box">상담 요청 없음</div>
+
       <p style="text-align:right; margin-top:20px; font-weight:700;">위와 같이 나의 진로와 적성에 따른 학업설계 계획을 수립합니다. &nbsp;&nbsp; 학생 서명: _______________ (인)</p>
     </div>
   </section>
@@ -1472,6 +1512,15 @@
 
     function normalizeSubjectName(name) {
       return String(name).replace(/\(N\)/g, '').replace(/\s+/g, '').trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function getSelectedNormalizedNames() {
@@ -1872,6 +1921,7 @@
     function buildStudyPlanData() {
       const sid = document.getElementById('studentId').value.trim();
       const sname = document.getElementById('studentName').value.trim();
+      const consultText = document.getElementById('consultRequest').value.trim();
       const goalText = currentMajor
         ? `희망 전공: ${currentMajor.name} (${currentMajor.field})`
         : '희망 전공: 자유 설계';
@@ -1925,17 +1975,18 @@
         `;
       }).join('');
 
-      return { sid, sname, goalText, dateText, semesterRows, reqRows };
+      return { sid, sname, consultText, goalText, dateText, semesterRows, reqRows };
     }
 
     function printStudyPlan() {
-      const { sid, sname, goalText, dateText, semesterRows, reqRows } = buildStudyPlanData();
+      const { sid, sname, consultText, goalText, dateText, semesterRows, reqRows } = buildStudyPlanData();
 
       document.getElementById('printStudentInfo').textContent = `학번: ${sid || '____________'}   성명: ${sname || '____________'}`;
       document.getElementById('printGoalInfo').textContent = goalText;
       document.getElementById('printDateInfo').textContent = `작성일: ${dateText}`;
       document.getElementById('printSemesterBody').innerHTML = semesterRows;
       document.getElementById('printReqBody').innerHTML = reqRows;
+      document.getElementById('printConsultBody').textContent = consultText || '상담 요청 없음';
 
       window.print();
     }
@@ -1946,12 +1997,16 @@
         return;
       }
 
-      const { sid, sname, goalText, dateText, semesterRows, reqRows } = buildStudyPlanData();
+      const { sid, sname, consultText, goalText, dateText, semesterRows, reqRows } = buildStudyPlanData();
 
       if (!sid || !sname) {
         alert('학번과 이름을 먼저 입력해 주세요.');
         return;
       }
+
+      const safeConsultHtml = consultText
+        ? escapeHtml(consultText).replace(/\n/g, '<br>')
+        : '상담 요청 없음';
 
       const htmlContent = `
         <!doctype html>
@@ -1966,14 +2021,15 @@
             table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10.5px; }
             th, td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; }
             th { background-color: #e8f4ee; }
+            .consult-box { border: 1px solid #94a3b8; padding: 10px 12px; background-color: #f8fafc; min-height: 48px; line-height: 1.5; }
           </style>
         </head>
         <body>
           <h1>호남제일고등학교 개인별 학업설계 계획서</h1>
           <div class="meta">
-            <span>학번: ${sid} &nbsp;&nbsp; 성명: ${sname}</span>
-            <span>${goalText}</span>
-            <span>작성일: ${dateText}</span>
+            <span>학번: ${escapeHtml(sid)} &nbsp;&nbsp; 성명: ${escapeHtml(sname)}</span>
+            <span>${escapeHtml(goalText)}</span>
+            <span>작성일: ${escapeHtml(dateText)}</span>
           </div>
           <h3>1. 학기별 이수 과목 편성표</h3>
           <table>
@@ -1999,8 +2055,10 @@
             </thead>
             <tbody>${reqRows}</tbody>
           </table>
+          <h3>3. 상담 요청 내용</h3>
+          <div class="consult-box">${safeConsultHtml}</div>
           <p style="text-align:right; margin-top:24px; font-weight:bold;">
-            위와 같이 나의 진로와 적성에 따른 학업설계 계획을 수립합니다. &nbsp;&nbsp; 학생 서명: ${sname} (인)
+            위와 같이 나의 진로와 적성에 따른 학업설계 계획을 수립합니다. &nbsp;&nbsp; 학생 서명: ${escapeHtml(sname)} (인)
           </p>
         </body>
         </html>
@@ -2016,7 +2074,12 @@
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ studentId: sid, studentName: sname, htmlContent })
+          body: JSON.stringify({
+            studentId: sid,
+            studentName: sname,
+            consultRequest: consultText,
+            htmlContent
+          })
         });
         alert(`[${sid}_${sname}_학업설계계획서.pdf] 파일이 구글 드라이브 폴더에 저장되었습니다!`);
       } catch (err) {
